@@ -1,0 +1,1073 @@
+<!-- Dependencias: Fuentes e Iconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400;500&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        darkMode: 'class', 
+        theme: {
+            extend: {
+                fontFamily: { 
+                    sans: ['Inter', 'sans-serif'], serif: ['Merriweather', 'serif'], mono: ['Fira Code', 'monospace'],
+                    display: ['Playfair Display', 'serif'], roboto: ['Roboto', 'sans-serif'], lora: ['Lora', 'serif'],
+                    jetbrains: ['JetBrains Mono', 'monospace'], montserrat: ['Montserrat', 'sans-serif']
+                }
+            }
+        }
+    }
+</script>
+
+<style>
+    /* Reset local para evitar conflictos con Blogger */
+    #conecta-pana-app-wrapper {
+        line-height: normal;
+        text-align: left;
+    }
+
+    /* Estilos del Rich Text */
+    .prose-custom { color: #374151; transition: color 0.3s; word-wrap: break-word; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 700; color: #111827; margin-top: 1.75rem; margin-bottom: 0.75rem; line-height: 1.2; transition: color 0.3s; }
+    .prose-custom h2 { font-size: 1.625rem; font-weight: 600; color: #1f2937; margin-top: 1.75rem; margin-bottom: 0.75rem; transition: color 0.3s; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 600; color: #374151; margin-top: 1.5rem; margin-bottom: 0.5rem; transition: color 0.3s; }
+    .prose-custom p { margin-bottom: 1.25rem; }
+    .prose-custom img { width: 100%; max-height: 500px; object-fit: cover; border-radius: 1rem; margin: 1.5rem 0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+    .prose-custom ul { list-style-type: disc; padding-left: 1.75rem; margin-bottom: 1.25rem; }
+    .prose-custom ol { list-style-type: decimal; padding-left: 1.75rem; margin-bottom: 1.25rem; }
+    .prose-custom li { margin-bottom: 0.375rem; }
+    .prose-custom b, .prose-custom strong { font-weight: 600; color: #111827; transition: color 0.3s; }
+    .prose-custom a { color: #4f46e5; text-decoration: underline; text-underline-offset: 4px; }
+    .prose-custom blockquote { border-left: 4px solid #e5e7eb; padding-left: 1rem; font-style: italic; color: #6b7280; margin: 1.25rem 0; }
+    .prose-custom hr { border: 0; height: 1px; background: #e5e7eb; margin: 2rem 0; }
+    .prose-custom pre { background-color: #1f2937; color: #f8f8f2; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; margin: 1.5rem 0; }
+    .prose-custom mark { background-color: #fef08a; color: #854d0e; padding: 0 0.25rem; border-radius: 0.25rem; }
+    .prose-custom iframe { width: 100%; aspect-ratio: 16 / 9; border-radius: 0.75rem; margin: 1.5rem 0; }
+    .prose-custom sub, .prose-custom sup { font-size: 0.75em; line-height: 0; position: relative; vertical-align: baseline; }
+    .prose-custom sup { top: -0.5em; } .prose-custom sub { bottom: -0.25em; }
+
+    /* Estilos Especiales: Bloques de Información */
+    .prose-custom .custom-block-info { background: #f3f4f6; border-left: 4px solid #4f46e5; padding: 1.25rem; border-radius: 0 0.5rem 0.5rem 0; margin: 1.5rem 0; }
+    .prose-custom .custom-block-info h3 { margin-top: 0; color: #111827; }
+    .prose-custom .custom-block-info p:last-child { margin-bottom: 0; }
+    
+    .prose-custom .custom-block-media { display: flex; flex-direction: column; gap: 1.25rem; background: #ffffff; border: 1px solid #e5e7eb; padding: 1.25rem; border-radius: 0.75rem; margin: 1.5rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .prose-custom .custom-block-media img { margin: 0; border-radius: 0.5rem; width: 100%; height: 200px; object-fit: cover; }
+    .prose-custom .custom-block-media h3 { margin-top: 0; color: #111827; }
+    .prose-custom .custom-block-media p:last-child { margin-bottom: 0; }
+    @media (min-width: 640px) {
+        .prose-custom .custom-block-media { flex-direction: row; align-items: center; }
+        .prose-custom .custom-block-media > div:first-child { flex: 1; min-width: 250px; }
+        .prose-custom .custom-block-media > div:last-child { flex: 2; }
+        .prose-custom .custom-block-media img { height: 100%; min-height: 180px; }
+    }
+
+    /* Tema Oscuro */
+    .dark .prose-custom { color: #d1d5db; }
+    .dark .prose-custom h1, .dark .prose-custom b, .dark .prose-custom strong { color: #f9fafb; }
+    .dark .prose-custom h2, .dark .prose-custom h3 { color: #f3f4f6; }
+    .dark .prose-custom a { color: #818cf8; }
+    .dark .prose-custom blockquote { border-left-color: #4b5563; color: #9ca3af; }
+    .dark .prose-custom hr { background: #374151; }
+    .dark .prose-custom pre { background-color: #111827; border: 1px solid #374151; }
+    .dark .prose-custom mark { background-color: #ca8a04; color: #fef08a; }
+    
+    .dark .prose-custom .custom-block-info { background: #1f2937; border-left-color: #6366f1; }
+    .dark .prose-custom .custom-block-info h3 { color: #f9fafb; }
+    .dark .prose-custom .custom-block-media { background: #111827; border-color: #374151; box-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+    .dark .prose-custom .custom-block-media h3 { color: #f9fafb; }
+
+    /* Tema Sepia */
+    .sepia-mode { background-color: #f4ecd8 !important; color: #433422 !important; }
+    .sepia-mode .prose-custom { color: #4f3f2e; }
+    .sepia-mode .prose-custom h1, .sepia-mode .prose-custom h2, .sepia-mode .prose-custom h3, .sepia-mode .prose-custom b, .sepia-mode .prose-custom strong { color: #2c1a0c; }
+    .sepia-mode .prose-custom a { color: #b45309; }
+    .sepia-mode .prose-custom blockquote { border-left-color: #d97706; color: #6d5036; }
+    .sepia-mode .prose-custom hr { background: #e6d3a8; }
+    .sepia-mode .prose-custom pre { background-color: #e6d3a8; color: #433422; border: 1px solid #d9c391; }
+    
+    .sepia-mode .prose-custom .custom-block-info { background: #e6d3a8; border-left-color: #b45309; }
+    .sepia-mode .prose-custom .custom-block-info h3 { color: #2c1a0c; }
+    .sepia-mode .prose-custom .custom-block-media { background: #f4ecd8; border-color: #d9c391; box-shadow: none; }
+    .sepia-mode .prose-custom .custom-block-media h3 { color: #2c1a0c; }
+    
+    [contenteditable]:empty:before { content: attr(placeholder); color: #9ca3af; pointer-events: none; display: block; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Barra Móvil Inteligente */
+    .mobile-toolbar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999;
+        background-color: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px);
+        border-top: 1px solid #e5e7eb; box-shadow: 0 -4px 15px -3px rgba(0, 0, 0, 0.1);
+        padding-bottom: env(safe-area-inset-bottom);
+        transition: background-color 0.3s;
+    }
+    .dark .mobile-toolbar { background-color: rgba(17, 24, 39, 0.98); border-top-color: #374151; box-shadow: 0 -4px 15px -3px rgba(0, 0, 0, 0.5); }
+    .sepia-mode .mobile-toolbar { background-color: rgba(244, 236, 216, 0.98); border-top-color: #e6d3a8; box-shadow: 0 -4px 15px -3px rgba(67, 52, 34, 0.1); }
+
+    .toolbar-btn-mobile {
+        flex-shrink: 0; width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center;
+        border-radius: 0.5rem; color: #4b5563; background-color: transparent; transition: all 0.2s; font-size: 1rem;
+    }
+    .toolbar-btn-mobile:active { background-color: #e0e7ff; color: #4f46e5; }
+    .dark .toolbar-btn-mobile { color: #e5e7eb; }
+    .dark .toolbar-btn-mobile:active { background-color: #374151; color: #818cf8; }
+    .sepia-mode .toolbar-btn-mobile { color: #5f4a36; }
+    .sepia-mode .toolbar-btn-mobile:active { background-color: #e6d3a8; color: #b45309; }
+
+    .toolbar-section { display: flex; flex-direction: column; gap: 0.25rem; position: relative; }
+    .toolbar-section-label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #9ca3af; text-align: center; }
+    .dark .toolbar-section-label { color: #6b7280; } .sepia-mode .toolbar-section-label { color: #a89f91; }
+    
+    .toolbar-group { display: flex; align-items: center; gap: 0.125rem; background-color: rgba(243, 244, 246, 0.7); padding: 0.25rem; border-radius: 0.75rem; }
+    .dark .toolbar-group { background-color: rgba(31, 41, 55, 0.6); } .sepia-mode .toolbar-group { background-color: rgba(230, 211, 168, 0.4); }
+
+    .editor-container { padding-bottom: 60vh; }
+
+    /* Barra de progreso de lectura */
+    #progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 99999; background: transparent; }
+    #progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #4f46e5, #ec4899); transition: width 0.15s ease-out; }
+</style>
+
+<!-- ENVOLTORIO PRINCIPAL (Sustituye a la etiqueta body para funcionar en Blogger) -->
+<div id="conecta-pana-app-wrapper" class="bg-[#fafafa] dark:bg-gray-900 min-h-screen font-sans text-gray-800 dark:text-gray-200 antialiased selection:bg-indigo-100 dark:selection:bg-indigo-900 transition-colors duration-300 relative">
+
+    <!-- Barra de progreso -->
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <!-- Barra de Navegación Principal -->
+    <nav id="main-nav" class="sticky top-0 z-40 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200/50 dark:border-gray-800 shadow-sm transition-transform duration-300">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex justify-between items-center">
+            
+            <!-- Logotipo y Nombre -->
+            <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+                <div id="brand-logo-container" class="w-8 h-8 rounded-lg bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center overflow-hidden shadow-md">
+                    <img id="brand-logo-img" src="" class="w-full h-full object-cover hidden animate-fade-in" alt="Logotipo">
+                    <i id="brand-logo-icon" class="fa-solid fa-comments text-sm"></i>
+                </div>
+                <span class="font-bold text-lg tracking-tight text-gray-900 dark:text-white">Conecta<span class="text-indigo-600 dark:text-indigo-400 font-extrabold">Pana</span></span>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <!-- Estadísticas de lectura -->
+                <div class="hidden md:flex items-center text-xs font-medium text-gray-500 dark:text-gray-400 mr-2 bg-gray-100 dark:bg-gray-800 px-3 py-1.5 rounded-full">
+                    <i class="fa-regular fa-clock mr-1.5"></i> <span id="nav-read-time">1 min de lectura</span>
+                </div>
+
+                <button id="btn-open-settings" class="w-10 h-10 flex items-center justify-center rounded-full text-gray-600 dark:text-gray-300 bg-gray-100/80 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all cursor-pointer" title="Ajustes">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+                
+                <!-- Botón de Iniciar sesión -->
+                <button id="btn-open-login" class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-white bg-indigo-600 dark:bg-indigo-500 hover:bg-indigo-700 dark:hover:bg-indigo-600 transition-all cursor-pointer shadow-md hover:scale-[1.02] active:scale-[0.98]">
+                    <i class="fa-solid fa-circle-user text-base"></i>
+                    <span class="hidden sm:inline">Iniciar sesión</span>
+                </button>
+
+                <!-- Botón persistente de "Editar" -->
+                <button id="btn-edit-page" class="hidden flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-white bg-emerald-600 dark:bg-emerald-500 hover:bg-emerald-700 dark:hover:bg-emerald-600 transition-all cursor-pointer shadow-md hover:scale-[1.02] active:scale-[0.98]">
+                    <i class="fa-solid fa-pen text-base"></i>
+                    <span class="hidden sm:inline">Editar</span>
+                </button>
+                
+                <!-- Botón de Cerrar sesión -->
+                <button id="btn-logout" class="hidden px-4 py-2 rounded-full text-sm font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 transition-all cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket mr-1"></i> Salir
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor Principal -->
+    <main id="main-container" class="max-w-3xl mx-auto mt-4 px-4 sm:px-6 transition-all duration-300">
+        
+        <!-- Vista previa de carga -->
+        <div id="skeleton-loader" class="w-full space-y-6 py-10 animate-pulse">
+            <div class="h-10 bg-gray-200 dark:bg-gray-800 rounded-lg w-3/4"></div>
+            <div class="space-y-3">
+                <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-full"></div>
+                <div class="h-4 bg-gray-200 dark:bg-gray-800 rounded w-5/6"></div>
+            </div>
+        </div>
+
+        <!-- Vista de lectura principal -->
+        <article id="content-display" class="prose-custom w-full pb-20 transition-all duration-500"></article>
+
+        <!-- Área del Editor -->
+        <div id="content-editor-area" class="hidden flex flex-col bg-white dark:bg-gray-900 min-h-screen transition-all w-full">
+            
+            <div class="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800 sticky top-0 sm:top-[64px] bg-white/95 dark:bg-gray-900/95 backdrop-blur-md z-30">
+                <button id="btn-cancel" class="px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 cursor-pointer flex items-center gap-1 hover:text-gray-800 dark:hover:text-gray-200 transition-colors"><i class="fa-solid fa-xmark"></i> <span class="hidden sm:inline">Cancelar</span></button>
+                
+                <div class="flex items-center gap-4 text-xs font-semibold text-gray-400">
+                    <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800 px-3 py-1.5 rounded-full cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-700 transition" id="btn-fullscreen" title="Modo Concentración">
+                        <i class="fa-solid fa-expand text-indigo-500"></i> <span class="hidden sm:inline">Concentración</span>
+                    </div>
+                    <div class="hidden sm:flex flex-col text-center">
+                        <span id="editor-words" class="text-gray-700 dark:text-gray-300">0 palabras</span>
+                        <span id="editor-time" class="text-[10px] font-normal">0 min de lectura</span>
+                    </div>
+                </div>
+                
+                <button id="btn-save" class="flex items-center gap-2 px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-full shadow-md transition-all cursor-pointer">
+                    <i class="fa-regular fa-paper-plane"></i> <span class="hidden sm:inline">Publicar</span>
+                </button>
+            </div>
+            
+            <div class="editor-container w-full mt-2 relative">
+                <div id="draft-indicator" class="absolute top-0 right-2 text-[10px] font-medium text-emerald-500 opacity-0 transition-opacity"><i class="fa-solid fa-cloud-arrow-up"></i> Guardado local</div>
+                <div id="editor" contenteditable="true" placeholder="Escribe algo increíble hoy..." class="prose-custom w-full min-h-[400px] focus:outline-none bg-white dark:bg-gray-900 pt-4 relative"></div>
+            </div>
+
+            <!-- BARRA DE HERRAMIENTAS MÓVIL -->
+            <div id="mobile-toolbar" class="mobile-toolbar hidden">
+                <div class="h-1 w-10 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto my-1"></div>
+                <div class="flex overflow-x-auto gap-4 px-3 pb-3 pt-1 no-scrollbar scroll-smooth items-end">
+                    
+                    <div class="toolbar-section">
+                        <span class="toolbar-section-label">Historial</span>
+                        <div class="toolbar-group">
+                            <button id="btn-undo" class="toolbar-btn-mobile" title="Deshacer"><i class="fa-solid fa-rotate-left"></i></button>
+                            <button id="btn-redo" class="toolbar-btn-mobile" title="Rehacer"><i class="fa-solid fa-rotate-right"></i></button>
+                            <div class="w-px h-5 bg-gray-300 dark:bg-gray-600 mx-0.5"></div>
+                            <button id="btn-clear" class="toolbar-btn-mobile text-red-500" title="Limpiar Formato"><i class="fa-solid fa-eraser"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-section">
+                        <span class="toolbar-section-label">Texto</span>
+                        <div class="toolbar-group">
+                            <button id="btn-bold" class="toolbar-btn-mobile font-bold"><i class="fa-solid fa-bold"></i></button>
+                            <button id="btn-italic" class="toolbar-btn-mobile italic"><i class="fa-solid fa-italic"></i></button>
+                            <button id="btn-underline" class="toolbar-btn-mobile underline"><i class="fa-solid fa-underline"></i></button>
+                            <button id="btn-strike" class="toolbar-btn-mobile line-through"><i class="fa-solid fa-strikethrough"></i></button>
+                            <div class="w-px h-5 bg-gray-300 dark:bg-gray-600 mx-0.5"></div>
+                            <button id="btn-highlight" class="toolbar-btn-mobile text-yellow-500"><i class="fa-solid fa-highlighter"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-section">
+                        <span class="toolbar-section-label">Formato</span>
+                        <div class="toolbar-group">
+                            <button id="btn-h1" class="toolbar-btn-mobile font-bold text-sm">H1</button>
+                            <button id="btn-h2" class="toolbar-btn-mobile font-semibold text-sm">H2</button>
+                            <div class="w-px h-5 bg-gray-300 dark:bg-gray-600 mx-0.5"></div>
+                            <button id="btn-quote" class="toolbar-btn-mobile"><i class="fa-solid fa-quote-right text-sm"></i></button>
+                            <button id="btn-code" class="toolbar-btn-mobile font-mono text-sm"><i class="fa-solid fa-code"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-section">
+                        <span class="toolbar-section-label text-emerald-600 dark:text-emerald-400">Bloques</span>
+                        <div class="toolbar-group border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-900/20">
+                            <button id="btn-open-blocks" class="toolbar-btn-mobile text-emerald-600 dark:text-emerald-400" title="Insertar Bloque Pre-diseñado"><i class="fa-solid fa-layer-group"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-section">
+                        <span class="toolbar-section-label">Listas</span>
+                        <div class="toolbar-group">
+                            <button id="btn-ul" class="toolbar-btn-mobile"><i class="fa-solid fa-list-ul"></i></button>
+                            <button id="btn-ol" class="toolbar-btn-mobile"><i class="fa-solid fa-list-ol"></i></button>
+                            <div class="w-px h-5 bg-gray-300 dark:bg-gray-600 mx-0.5"></div>
+                            <button id="btn-indent" class="toolbar-btn-mobile text-sm" title="Aumentar Sangría"><i class="fa-solid fa-indent"></i></button>
+                            <button id="btn-outdent" class="toolbar-btn-mobile text-sm" title="Reducir Sangría"><i class="fa-solid fa-outdent"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-section">
+                        <span class="toolbar-section-label">Alineación</span>
+                        <div class="toolbar-group">
+                            <button id="btn-align-left" class="toolbar-btn-mobile"><i class="fa-solid fa-align-left"></i></button>
+                            <button id="btn-align-center" class="toolbar-btn-mobile"><i class="fa-solid fa-align-center"></i></button>
+                            <button id="btn-align-right" class="toolbar-btn-mobile"><i class="fa-solid fa-align-right"></i></button>
+                            <button id="btn-align-justify" class="toolbar-btn-mobile"><i class="fa-solid fa-align-justify"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-section pr-4">
+                        <span class="toolbar-section-label text-indigo-500">Insertar</span>
+                        <div class="toolbar-group border border-indigo-100 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-900/20">
+                            <button id="btn-open-link" class="toolbar-btn-mobile text-blue-600 dark:text-blue-400"><i class="fa-solid fa-link"></i></button>
+                            <button id="btn-open-image" class="toolbar-btn-mobile text-indigo-600 dark:text-indigo-400"><i class="fa-regular fa-image"></i></button>
+                            <button id="btn-open-youtube" class="toolbar-btn-mobile text-red-600 dark:text-red-500"><i class="fa-brands fa-youtube text-lg"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SISTEMA DE MODALES -->
+
+    <!-- Modal Login -->
+    <div id="login-modal" class="fixed inset-0 z-50 flex justify-center items-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+        <div class="modal-content bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-sm p-7 border border-gray-100 dark:border-gray-800 relative">
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-full bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-user-shield text-xl text-indigo-600 dark:text-indigo-400"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Iniciar Sesión</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Ingresa tus credenciales para administrar la página</p>
+            </div>
+            
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="email" class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Correo Electrónico</label>
+                    <input type="email" id="email" required class="block w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500 transition-all" placeholder="admin@admin.com" value="admin@admin.com">
+                </div>
+                <div>
+                    <label for="password" class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Contraseña</label>
+                    <input type="password" id="password" required class="block w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500 transition-all" placeholder="12345" value="12345">
+                </div>
+                
+                <button type="submit" class="w-full bg-indigo-600 text-white font-semibold py-3.5 rounded-xl shadow-lg hover:bg-indigo-700 transition-all active:scale-[0.98] cursor-pointer mt-2">
+                    Ingresar al Panel
+                </button>
+            </form>
+            <button id="btn-close-login" class="absolute top-4 right-4 text-gray-400 w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer transition-colors"><i class="fa-solid fa-times"></i></button>
+        </div>
+    </div>
+
+    <!-- Modal Ajustes -->
+    <div id="settings-modal" class="fixed inset-0 z-50 flex justify-center items-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+        <div class="modal-content bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-sm p-7 border border-gray-100 dark:border-gray-800 relative max-h-[90vh] overflow-y-auto">
+            <h2 class="text-xl font-bold dark:text-white mb-6"><i class="fa-solid fa-sliders text-indigo-600 mr-2"></i> Ajustes de Vista</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Apariencia</label>
+                    <select id="setting-theme" class="w-full p-3 border rounded-xl bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 dark:text-white outline-none cursor-pointer"><option value="light">Claro</option><option value="dark">Oscuro</option><option value="sepia">Sepia (Lectura)</option></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Tipografía</label>
+                    <select id="setting-font-family" class="w-full p-3 border rounded-xl bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 dark:text-white outline-none cursor-pointer"><option value="font-sans">Inter (Moderna)</option><option value="font-serif">Merriweather (Clásica)</option><option value="font-mono">Fira Code (Técnica)</option><option value="font-display">Playfair (Elegante)</option><option value="font-roboto">Roboto (Funcional)</option><option value="font-lora">Lora (Editorial)</option><option value="font-jetbrains">JetBrains (Código)</option><option value="font-montserrat">Montserrat (Geo)</option></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Tamaño y Espacio</label>
+                    <div class="flex gap-2">
+                        <select id="setting-font-size" class="w-1/2 p-3 border rounded-xl bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 dark:text-white outline-none"><option value="text-sm">Pequeño</option><option value="text-base">Normal</option><option value="text-lg">Grande</option></select>
+                        <select id="setting-line-height" class="w-1/2 p-3 border rounded-xl bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 dark:text-white outline-none"><option value="leading-normal">Normal</option><option value="leading-relaxed">Relajado</option><option value="leading-loose">Amplio</option></select>
+                    </div>
+                </div>
+                <div id="admin-logo-section" class="hidden">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-indigo-500 dark:text-indigo-400 mb-1">URL del Logotipo (Global)</label>
+                    <input type="url" id="setting-logo-url" class="w-full p-3 border rounded-xl bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 dark:text-white outline-none" placeholder="https://ejemplo.com/mi-logo.png">
+                </div>
+            </div>
+            <button id="btn-close-settings" class="w-full mt-6 bg-indigo-600 text-white py-3 rounded-xl font-medium shadow-md hover:bg-indigo-700 cursor-pointer">Guardar</button>
+        </div>
+    </div>
+
+    <!-- Modal Elegir Bloque -->
+    <div id="blocks-modal" class="fixed inset-0 z-50 flex justify-center items-end sm:items-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+        <div class="modal-content bg-white dark:bg-gray-900 rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-md p-6 border-t sm:border border-gray-100 dark:border-gray-800 relative max-h-[85vh] overflow-y-auto">
+            <h2 class="text-xl font-bold dark:text-white mb-2"><i class="fa-solid fa-layer-group text-emerald-500 mr-2"></i> Insertar Bloque</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">Selecciona una plantilla pre-diseñada para agregarla a tu artículo.</p>
+            
+            <div class="space-y-4">
+                <button id="btn-insert-block-info" class="w-full flex items-start gap-4 p-4 rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:border-emerald-200 dark:hover:border-emerald-800 transition-all text-left group cursor-pointer">
+                    <div class="w-12 h-12 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-info text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400">Bloque de Información</h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Un recuadro de texto destacado para notas o avisos importantes.</p>
+                    </div>
+                </button>
+
+                <button id="btn-insert-block-media" class="w-full flex items-start gap-4 p-4 rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:border-emerald-200 dark:hover:border-emerald-800 transition-all text-left group cursor-pointer">
+                    <div class="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-image text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400">Bloque Multimedia (Con Imagen)</h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Una tarjeta profesional que combina una imagen atractiva junto a un bloque de texto.</p>
+                    </div>
+                </button>
+            </div>
+            <button id="btn-close-blocks" class="w-full mt-6 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 py-3 rounded-xl font-medium cursor-pointer">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- Modal Constructor de Bloques -->
+    <div id="block-builder-modal" class="fixed inset-0 z-50 flex justify-center items-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+        <div class="modal-content bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-sm p-7 border border-gray-100 dark:border-gray-800 relative max-h-[90vh] overflow-y-auto">
+            <h2 class="text-xl font-bold dark:text-white mb-4"><i class="fa-solid fa-cube text-emerald-500 mr-2"></i> Configurar Bloque</h2>
+            
+            <div class="space-y-4">
+                <div id="block-builder-image-wrapper" class="hidden">
+                    <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">URL de la Imagen</label>
+                    <input type="url" id="block-builder-image" class="w-full p-3 border rounded-xl bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-emerald-500 transition-all" placeholder="https://ejemplo.com/foto.jpg">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Título del Bloque</label>
+                    <input type="text" id="block-builder-title" class="w-full p-3 border rounded-xl bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-emerald-500 transition-all" placeholder="Ej: Sección Importante">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Información</label>
+                    <textarea id="block-builder-text" rows="3" class="w-full p-3 border rounded-xl bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-emerald-500 transition-all resize-none" placeholder="Escribe el contenido del bloque..."></textarea>
+                </div>
+            </div>
+            
+            <div class="flex justify-end gap-3 mt-6">
+                <button id="btn-close-block-builder" class="px-5 py-2.5 bg-gray-100 dark:bg-gray-800 dark:text-white rounded-xl cursor-pointer text-sm font-medium">Cancelar</button>
+                <button id="btn-insert-block-builder" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl cursor-pointer transition-colors shadow-md text-sm font-medium">Crear Bloque</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modales de inserción básicos -->
+    <div id="image-modal" class="fixed inset-0 z-50 flex justify-center items-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+        <div class="modal-content bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-sm p-7 border border-gray-100 dark:border-gray-800 relative">
+            <h2 class="text-xl font-bold dark:text-white mb-4">Añadir Imagen Normal</h2>
+            <input type="url" id="image-url" class="w-full p-3 border rounded-xl mb-4 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 dark:text-white outline-none" placeholder="https://ejemplo.com/foto.jpg">
+            <div class="flex justify-end gap-3"><button id="btn-close-image" class="px-5 py-2 bg-gray-100 dark:bg-gray-800 dark:text-white rounded-xl cursor-pointer">Cancelar</button><button id="btn-insert-image" class="px-5 py-2 bg-blue-600 text-white rounded-xl cursor-pointer">Insertar</button></div>
+        </div>
+    </div>
+    <div id="link-modal" class="fixed inset-0 z-50 flex justify-center items-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+        <div class="modal-content bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-sm p-7 border border-gray-100 dark:border-gray-800 relative">
+            <h2 class="text-xl font-bold dark:text-white mb-4">Insertar Enlace</h2>
+            <input type="url" id="link-url" class="w-full p-3 border rounded-xl mb-4 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 dark:text-white outline-none" placeholder="https://ejemplo.com">
+            <div class="flex justify-end gap-3"><button id="btn-close-link" class="px-5 py-2 bg-gray-100 dark:bg-gray-800 dark:text-white rounded-xl cursor-pointer">Cancelar</button><button id="btn-insert-link" class="px-5 py-2 bg-indigo-600 text-white rounded-xl cursor-pointer">Aplicar</button></div>
+        </div>
+    </div>
+    <div id="youtube-modal" class="fixed inset-0 z-50 flex justify-center items-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+        <div class="modal-content bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-sm p-7 border border-gray-100 dark:border-gray-800 relative">
+            <h2 class="text-xl font-bold dark:text-white mb-4"><i class="fa-brands fa-youtube text-red-500 mr-2"></i> YouTube</h2>
+            <input type="url" id="youtube-url" class="w-full p-3 border rounded-xl mb-4 bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-red-500" placeholder="Enlace del video">
+            <div class="flex justify-end gap-3"><button id="btn-close-youtube" class="px-5 py-2 bg-gray-100 dark:bg-gray-800 dark:text-white rounded-xl cursor-pointer">Cancelar</button><button id="btn-insert-youtube" class="px-5 py-2 bg-red-600 text-white rounded-xl cursor-pointer">Incrustar</button></div>
+        </div>
+    </div>
+
+    <!-- Modal para Acciones de Elemento (Mover y Eliminar) -->
+    <div id="element-actions-modal" class="fixed inset-0 z-50 flex justify-center items-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+        <div class="modal-content bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-sm p-6 border border-gray-100 dark:border-gray-800 relative">
+            <h2 class="text-xl font-bold dark:text-white mb-1"><i class="fa-solid fa-layer-group text-indigo-500 mr-2"></i> Opciones de Bloque</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-5">Elemento seleccionado: <strong id="action-element-name" class="text-gray-800 dark:text-white">este bloque</strong></p>
+            
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <button id="btn-move-up" class="flex flex-col items-center justify-center p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-900/30 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+                    <i class="fa-solid fa-arrow-up mb-2 text-xl"></i>
+                    <span class="text-xs font-semibold uppercase tracking-wider">Subir</span>
+                </button>
+                <button id="btn-move-down" class="flex flex-col items-center justify-center p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-900/30 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+                    <i class="fa-solid fa-arrow-down mb-2 text-xl"></i>
+                    <span class="text-xs font-semibold uppercase tracking-wider">Bajar</span>
+                </button>
+            </div>
+            
+            <button id="btn-confirm-delete-action" class="w-full flex items-center justify-center gap-2 p-3 mb-3 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-xl hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors cursor-pointer border border-red-200 dark:border-red-800/30 font-medium">
+                <i class="fa-solid fa-trash-can"></i> Eliminar Elemento
+            </button>
+            
+            <button id="btn-close-actions" class="w-full p-3 bg-gray-100 dark:bg-gray-800 dark:text-white rounded-xl cursor-pointer text-sm font-medium transition-colors hover:bg-gray-200 dark:hover:bg-gray-700">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- Alertas Flotantes (Toasts) -->
+    <div id="toast" class="fixed top-20 right-4 left-4 sm:left-auto sm:right-10 transform transition-all duration-400 translate-y-[-150%] opacity-0 z-[100] pointer-events-none">
+        <div class="bg-white/95 dark:bg-gray-800/95 backdrop-blur-md border border-gray-200 dark:border-gray-700 shadow-2xl rounded-2xl p-4 flex items-center justify-center sm:min-w-[280px]">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-green-400 mr-3 text-xl"></i>
+            <p id="toast-message" class="text-sm font-semibold text-gray-800 dark:text-gray-100 text-center">Éxito</p>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE CONTROL UI -->
+    <script>
+        (function() {
+            // Referenciamos a este wrapper que envuelve todo para los estilos de la app
+            const appWrapper = document.getElementById('conecta-pana-app-wrapper');
+
+            window.appState = {
+                isEditing: false, isAdmin: false, savedSelection: null, isFullscreen: false, currentLogoUrl: "",
+                currentSettings: JSON.parse(localStorage.getItem('webEditorSettings')) || { fontFamily: 'font-sans', fontSize: 'text-base', theme: 'light', lineHeight: 'leading-normal' }
+            };
+            const state = window.appState;
+
+            const DOM = {
+                nav: document.getElementById('main-nav'),
+                display: document.getElementById('content-display'),
+                editorArea: document.getElementById('content-editor-area'),
+                editor: document.getElementById('editor'),
+                mobileToolbar: document.getElementById('mobile-toolbar'),
+                skeleton: document.getElementById('skeleton-loader'),
+                progressBar: document.getElementById('progress-bar'),
+                statsWords: document.getElementById('editor-words'),
+                statsTime: document.getElementById('editor-time'),
+                navTime: document.getElementById('nav-read-time'),
+                draftInd: document.getElementById('draft-indicator')
+            };
+
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                if(DOM.progressBar) DOM.progressBar.style.width = scrolled + "%";
+            });
+
+            function updateStats(textHtml, targetElementWords = null, targetElementTime = null) {
+                const temp = document.createElement('div');
+                temp.innerHTML = textHtml;
+                const text = temp.innerText || "";
+                const words = text.trim().split(/\s+/).filter(w => w.length > 0).length;
+                const readTime = Math.max(1, Math.ceil(words / 200)); 
+                
+                if(targetElementWords) targetElementWords.textContent = `${words} palabras`;
+                if(targetElementTime) targetElementTime.textContent = `${readTime} min de lectura`;
+                return { words, readTime };
+            }
+
+            let saveTimeout;
+            DOM.editor.addEventListener('input', () => {
+                updateStats(DOM.editor.innerHTML, DOM.statsWords, DOM.statsTime);
+                clearTimeout(saveTimeout);
+                DOM.draftInd.classList.remove('opacity-100');
+                
+                saveTimeout = setTimeout(() => {
+                    localStorage.setItem('conectaPanaDraft', DOM.editor.innerHTML);
+                    DOM.draftInd.classList.add('opacity-100');
+                    setTimeout(() => DOM.draftInd.classList.remove('opacity-100'), 2000);
+                }, 1500);
+            });
+
+            document.getElementById('btn-fullscreen').addEventListener('click', (e) => {
+                e.preventDefault();
+                state.isFullscreen = !state.isFullscreen;
+                if(state.isFullscreen) {
+                    DOM.nav.classList.add('-translate-y-full'); 
+                    document.getElementById('btn-fullscreen').innerHTML = `<i class="fa-solid fa-compress text-gray-500"></i> <span class="hidden sm:inline">Restaurar</span>`;
+                } else {
+                    DOM.nav.classList.remove('-translate-y-full'); 
+                    document.getElementById('btn-fullscreen').innerHTML = `<i class="fa-solid fa-expand text-indigo-500"></i> <span class="hidden sm:inline">Concentración</span>`;
+                }
+            });
+
+            window.showToast = function(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                const tMsg = document.getElementById('toast-message');
+                const tIcon = document.getElementById('toast-icon');
+                tMsg.textContent = message; toast.classList.remove('translate-y-[-150%]', 'opacity-0');
+                if (type === 'error') tIcon.className = 'fa-solid fa-circle-exclamation text-red-400 mr-3 text-lg';
+                else if (type === 'info') tIcon.className = 'fa-solid fa-circle-info text-blue-400 mr-3 text-lg';
+                else tIcon.className = 'fa-solid fa-circle-check text-green-400 mr-3 text-lg';
+                setTimeout(() => toast.classList.add('translate-y-[-150%]', 'opacity-0'), 3500);
+            };
+
+            window.toggleModal = function(modalEl, show) {
+                if (!modalEl) return;
+                if (show) {
+                    modalEl.classList.remove('pointer-events-none', 'opacity-0');
+                    modalEl.classList.add('pointer-events-auto', 'opacity-100');
+                } else {
+                    modalEl.classList.add('pointer-events-none', 'opacity-0');
+                    modalEl.classList.remove('pointer-events-auto', 'opacity-100');
+                }
+            };
+
+            window.updateLogoUI = function(url) {
+                const img = document.getElementById('brand-logo-img');
+                const icon = document.getElementById('brand-logo-icon');
+                const container = document.getElementById('brand-logo-container');
+                if (!img || !icon || !container) return;
+
+                if (url) {
+                    img.src = url;
+                    img.classList.remove('hidden');
+                    icon.classList.add('hidden');
+                    container.classList.remove('bg-indigo-600', 'dark:bg-indigo-500');
+                } else {
+                    img.src = '';
+                    img.classList.add('hidden');
+                    icon.classList.remove('hidden');
+                    container.classList.add('bg-indigo-600', 'dark:bg-indigo-500');
+                }
+            };
+
+            window.applySettings = function() {
+                appWrapper.classList.remove('font-sans', 'font-serif', 'font-mono', 'font-display', 'font-roboto', 'font-lora', 'font-jetbrains', 'font-montserrat', 'text-sm', 'text-base', 'text-lg', 'text-xl');
+                DOM.display.classList.remove('leading-normal', 'leading-relaxed', 'leading-loose');
+                DOM.editor.classList.remove('leading-normal', 'leading-relaxed', 'leading-loose');
+
+                appWrapper.classList.add(state.currentSettings.fontFamily, state.currentSettings.fontSize);
+                DOM.display.classList.add(state.currentSettings.lineHeight || 'leading-normal');
+                DOM.editor.classList.add(state.currentSettings.lineHeight || 'leading-normal');
+                
+                document.documentElement.classList.remove('dark'); 
+                appWrapper.classList.remove('sepia-mode');
+                
+                if (state.currentSettings.theme === 'dark') document.documentElement.classList.add('dark');
+                else if (state.currentSettings.theme === 'sepia') appWrapper.classList.add('sepia-mode');
+
+                ['font-family', 'font-size', 'theme', 'line-height'].forEach(k => {
+                    let el = document.getElementById('setting-'+k);
+                    if(el && state.currentSettings[k.replace('-f','F').replace('-s','S').replace('-h','H')]) el.value = state.currentSettings[k.replace('-f','F').replace('-s','S').replace('-h','H')];
+                });
+            };
+
+            window.applySettings();
+
+            // Cargar contenido publicado guardado localmente o poner el de por defecto
+            const localPublishedContent = localStorage.getItem('conectaPanaPublished');
+            DOM.display.innerHTML = localPublishedContent ? localPublishedContent : "<h1>Bienvenido a Conecta Pana</h1><p>Esta es tu plataforma web colaborativa. Inicia sesión como administrador para modificar esta página y agregar tus contenidos preferidos de forma segura y dinámica.</p>";
+            
+            if (DOM.skeleton) DOM.skeleton.classList.add('hidden');
+            updateStats(DOM.display.innerHTML, null, DOM.navTime); 
+
+            window.updateToolbarPosition = function() {
+                if (!state.isEditing || !DOM.mobileToolbar) return;
+                if (window.visualViewport) {
+                    const keyboardHeight = window.innerHeight - window.visualViewport.height;
+                    const bottomOffset = keyboardHeight - window.visualViewport.offsetTop;
+                    DOM.mobileToolbar.style.bottom = `${Math.max(0, bottomOffset)}px`;
+                }
+            };
+
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', window.updateToolbarPosition);
+                window.visualViewport.addEventListener('scroll', window.updateToolbarPosition);
+            }
+            ['focus','click','keyup','input'].forEach(evt => DOM.editor.addEventListener(evt, () => setTimeout(window.updateToolbarPosition, 50)));
+
+            // --- CORRECCIÓN DE BUGS DE EDICIÓN ---
+            DOM.editor.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const text = (e.originalEvent || e).clipboardData.getData('text/plain');
+                document.execCommand('insertText', false, text);
+            });
+
+            DOM.editor.addEventListener('keyup', (e) => {
+                if (DOM.editor.innerHTML.trim() === '' || DOM.editor.innerHTML === '<br>') {
+                    DOM.editor.innerHTML = '<p><br></p>';
+                }
+            });
+
+            window.toggleEditMode = function(editing) {
+                state.isEditing = editing;
+                if (state.isEditing && state.isAdmin) {
+                    DOM.display.classList.add('hidden');
+                    DOM.editorArea.classList.remove('hidden');
+                    DOM.mobileToolbar.classList.remove('hidden');
+                    
+                    document.execCommand('defaultParagraphSeparator', false, 'p');
+                    
+                    const draft = localStorage.getItem('conectaPanaDraft');
+                    if(draft && draft !== DOM.display.innerHTML) {
+                        DOM.editor.innerHTML = draft;
+                        window.showToast("Borrador local recuperado", "info");
+                    } else {
+                        DOM.editor.innerHTML = DOM.display.innerHTML;
+                    }
+                    
+                    updateStats(DOM.editor.innerHTML, DOM.statsWords, DOM.statsTime);
+                    setTimeout(() => { DOM.editor.focus(); window.updateToolbarPosition(); }, 100);
+                } else {
+                    DOM.editorArea.classList.add('hidden');
+                    DOM.mobileToolbar.classList.add('hidden');
+                    DOM.display.classList.remove('hidden');
+                    
+                    if(state.isFullscreen) document.getElementById('btn-fullscreen').click();
+                }
+            };
+
+            function updateUI() {
+                const adminSection = document.getElementById('admin-logo-section');
+                const logoUrlInput = document.getElementById('setting-logo-url');
+
+                if (state.isAdmin) { 
+                    document.getElementById('btn-open-login').classList.add('hidden'); 
+                    document.getElementById('btn-edit-page').classList.remove('hidden');
+                    document.getElementById('btn-logout').classList.remove('hidden'); 
+                    if(adminSection) adminSection.classList.remove('hidden');
+                    if(logoUrlInput) logoUrlInput.value = state.currentLogoUrl;
+                } 
+                else { 
+                    document.getElementById('btn-open-login').classList.remove('hidden'); 
+                    document.getElementById('btn-edit-page').classList.add('hidden');
+                    document.getElementById('btn-logout').classList.add('hidden'); 
+                    if(adminSection) adminSection.classList.add('hidden');
+                }
+            }
+
+            // --- EVENTOS ELIMINAR ELEMENTOS Y MOVER ---
+            let actionNode = null;
+
+            function updateMoveButtonsState() {
+                if(!actionNode) return;
+                const btnUp = document.getElementById('btn-move-up');
+                const btnDown = document.getElementById('btn-move-down');
+                
+                const hasPrev = actionNode.previousElementSibling !== null;
+                const hasNext = actionNode.nextElementSibling !== null;
+                
+                btnUp.disabled = !hasPrev;
+                btnUp.style.opacity = hasPrev ? '1' : '0.4';
+                btnUp.style.cursor = hasPrev ? 'pointer' : 'not-allowed';
+                
+                btnDown.disabled = !hasNext;
+                btnDown.style.opacity = hasNext ? '1' : '0.4';
+                btnDown.style.cursor = hasNext ? 'pointer' : 'not-allowed';
+            }
+
+            DOM.editor.addEventListener('contextmenu', (e) => {
+                if (!state.isEditing) return;
+                let target = e.target;
+                if (target.id === 'editor') return; 
+
+                e.preventDefault(); 
+                
+                let parentBlock = target.closest('.custom-block-info, .custom-block-media, ul, ol');
+                if (parentBlock) {
+                    actionNode = parentBlock;
+                } else {
+                    actionNode = target.closest('img, iframe, pre, blockquote, li, h1, h2, h3, p');
+                }
+                
+                if (!actionNode) actionNode = target;
+
+                let typeName = "este elemento";
+                if (actionNode.classList && (actionNode.classList.contains('custom-block-info') || actionNode.classList.contains('custom-block-media'))) typeName = "este bloque pre-diseñado";
+                else if (actionNode.tagName === "IMG") typeName = "esta imagen";
+                else if (actionNode.tagName === "IFRAME") typeName = "este video";
+                else if (['H1','H2','H3','P','BLOCKQUOTE','PRE','LI','UL','OL'].includes(actionNode.tagName)) typeName = "este bloque de texto";
+
+                document.getElementById('action-element-name').textContent = typeName;
+                updateMoveButtonsState();
+                
+                window.toggleModal(document.getElementById('element-actions-modal'), true);
+                if(navigator.vibrate) navigator.vibrate(50);
+            });
+
+            document.getElementById('btn-close-actions').addEventListener('click', (e) => { 
+                e.preventDefault();
+                window.toggleModal(document.getElementById('element-actions-modal'), false); 
+                actionNode = null; 
+            });
+
+            document.getElementById('btn-confirm-delete-action').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (actionNode) {
+                    actionNode.remove();
+                    window.showToast("Elemento eliminado", "success");
+                    DOM.editor.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+                window.toggleModal(document.getElementById('element-actions-modal'), false); 
+                actionNode = null;
+            });
+
+            document.getElementById('btn-move-up').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (actionNode && actionNode.previousElementSibling) {
+                    actionNode.parentNode.insertBefore(actionNode, actionNode.previousElementSibling);
+                    window.showToast("Movido arriba", "info");
+                    DOM.editor.dispatchEvent(new Event('input', { bubbles: true }));
+                    updateMoveButtonsState();
+                    actionNode.scrollIntoView({behavior: "smooth", block: "center"});
+                }
+            });
+
+            document.getElementById('btn-move-down').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (actionNode && actionNode.nextElementSibling) {
+                    actionNode.parentNode.insertBefore(actionNode.nextElementSibling, actionNode);
+                    window.showToast("Movido abajo", "info");
+                    DOM.editor.dispatchEvent(new Event('input', { bubbles: true }));
+                    updateMoveButtonsState();
+                    actionNode.scrollIntoView({behavior: "smooth", block: "center"});
+                }
+            });
+
+            // --- CLICKS DE LA INTERFAZ Y NAVEGACIÓN ---
+            document.getElementById('btn-open-login').addEventListener('click', (e) => { e.preventDefault(); window.toggleModal(document.getElementById('login-modal'), true); });
+            document.getElementById('btn-close-login').addEventListener('click', (e) => { e.preventDefault(); window.toggleModal(document.getElementById('login-modal'), false); });
+            
+            document.getElementById('btn-edit-page').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (state.isAdmin) window.toggleEditMode(true);
+            });
+            
+            document.getElementById('btn-open-settings').addEventListener('click', (e) => { e.preventDefault(); window.toggleModal(document.getElementById('settings-modal'), true); });
+            document.getElementById('btn-close-settings').addEventListener('click', (e) => {
+                e.preventDefault();
+                state.currentSettings = {
+                    fontFamily: document.getElementById('setting-font-family').value, fontSize: document.getElementById('setting-font-size').value,
+                    theme: document.getElementById('setting-theme').value, lineHeight: document.getElementById('setting-line-height').value
+                };
+                localStorage.setItem('webEditorSettings', JSON.stringify(state.currentSettings));
+                window.applySettings();
+
+                if (state.isAdmin) {
+                    const logoUrlVal = document.getElementById('setting-logo-url').value.trim();
+                    state.currentLogoUrl = logoUrlVal;
+                    window.updateLogoUI(logoUrlVal);
+                    if (window.publishToFirebase) {
+                        window.publishToFirebase(DOM.editor.innerHTML); 
+                    }
+                }
+
+                window.toggleModal(document.getElementById('settings-modal'), false);
+                window.showToast("Preferencias guardadas", "success");
+            });
+
+            document.getElementById('setting-theme').addEventListener('change', (e) => {
+                document.documentElement.classList.remove('dark'); appWrapper.classList.remove('sepia-mode');
+                if(e.target.value === 'dark') document.documentElement.classList.add('dark');
+                else if(e.target.value === 'sepia') appWrapper.classList.add('sepia-mode');
+            });
+
+            document.querySelectorAll('.modal-backdrop').forEach(modal => { modal.addEventListener('click', (e) => { if(e.target === modal) window.toggleModal(modal, false); }); });
+
+            document.getElementById('login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (document.getElementById('email').value === 'admin@admin.com' && document.getElementById('password').value === '12345') {
+                    state.isAdmin = true; 
+                    window.toggleModal(document.getElementById('login-modal'), false); 
+                    window.showToast("Bienvenido Editor", "success"); 
+                    updateUI(); 
+                    window.toggleEditMode(true);
+                } else window.showToast("Credenciales inválidas", "error");
+            });
+
+            document.getElementById('btn-logout').addEventListener('click', (e) => { e.preventDefault(); state.isAdmin = false; window.toggleEditMode(false); updateUI(); window.showToast("Sesión finalizada", "info"); });
+            
+            // Botón Cancelar del Editor
+            document.getElementById('btn-cancel').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (state.isEditing) {
+                    localStorage.removeItem('conectaPanaDraft'); 
+                    DOM.editor.innerHTML = DOM.display.innerHTML; 
+                    window.toggleEditMode(false); 
+                }
+            });
+            
+            // Botón Guardar del Editor
+            document.getElementById('btn-save').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (state.isEditing) {
+                    localStorage.removeItem('conectaPanaDraft'); 
+                    updateStats(DOM.editor.innerHTML, null, DOM.navTime); 
+                    
+                    if (window.publishToFirebase) {
+                        window.publishToFirebase(DOM.editor.innerHTML);
+                    } else { 
+                        DOM.display.innerHTML = DOM.editor.innerHTML; 
+                        // GUARDAR PERSISTENTEMENTE EN LOCAL STORAGE
+                        localStorage.setItem('conectaPanaPublished', DOM.editor.innerHTML);
+                        window.showToast("Guardado localmente", "success"); 
+                        window.toggleEditMode(false); 
+                    }
+                }
+            });
+
+            // --- HERRAMIENTAS DEL EDITOR ---
+            function saveSelection() { if (window.getSelection && window.getSelection().rangeCount) state.savedSelection = window.getSelection().getRangeAt(0); }
+            function restoreSelection() { if (state.savedSelection && window.getSelection) { const s = window.getSelection(); s.removeAllRanges(); s.addRange(state.savedSelection); } }
+            window.execCmd = function(cmd, val = null) { document.execCommand(cmd, false, val); DOM.editor.focus(); updateStats(DOM.editor.innerHTML, DOM.statsWords, DOM.statsTime); };
+
+            const commands = {
+                'btn-undo': () => window.execCmd('undo'), 'btn-redo': () => window.execCmd('redo'), 'btn-clear': () => window.execCmd('removeFormat'),
+                'btn-bold': () => window.execCmd('bold'), 'btn-italic': () => window.execCmd('italic'), 'btn-underline': () => window.execCmd('underline'),
+                'btn-strike': () => window.execCmd('strikeThrough'), 'btn-h1': () => window.execCmd('formatBlock', 'H1'), 'btn-h2': () => window.execCmd('formatBlock', 'H2'),
+                'btn-quote': () => window.execCmd('formatBlock', 'BLOCKQUOTE'), 'btn-code': () => window.execCmd('formatBlock', 'PRE'),
+                'btn-ul': () => window.execCmd('insertUnorderedList'), 'btn-ol': () => window.execCmd('insertOrderedList'),
+                'btn-indent': () => window.execCmd('indent'), 'btn-outdent': () => window.execCmd('outdent'),
+                'btn-sub': () => window.execCmd('subscript'), 'btn-sup': () => window.execCmd('superscript'),
+                'btn-align-left': () => window.execCmd('justifyLeft'), 'btn-align-center': () => window.execCmd('justifyCenter'), 'btn-align-right': () => window.execCmd('justifyRight'), 'btn-align-justify': () => window.execCmd('justifyFull'),
+                'btn-highlight': () => { document.execCommand('styleWithCSS', false, true); document.execCommand('hiliteColor', false, '#fef08a'); }
+            };
+
+            Object.keys(commands).forEach(id => { const btn = document.getElementById(id); if(btn) btn.addEventListener('click', (e) => { e.preventDefault(); commands[id](); }); });
+
+            // --- SISTEMA DE BLOQUES (CONSTRUCTOR) ---
+            const blocksModal = document.getElementById('blocks-modal');
+            const blockBuilderModal = document.getElementById('block-builder-modal');
+            const bbImgWrapper = document.getElementById('block-builder-image-wrapper');
+            const bbImg = document.getElementById('block-builder-image');
+            const bbTitle = document.getElementById('block-builder-title');
+            const bbText = document.getElementById('block-builder-text');
+            let currentBlockType = '';
+
+            document.getElementById('btn-open-blocks').addEventListener('click', (e) => {
+                e.preventDefault();
+                saveSelection(); window.toggleModal(blocksModal, true);
+            });
+            document.getElementById('btn-close-blocks').addEventListener('click', (e) => { e.preventDefault(); window.toggleModal(blocksModal, false); restoreSelection(); });
+            
+            document.getElementById('btn-insert-block-info').addEventListener('click', (e) => {
+                e.preventDefault();
+                window.toggleModal(blocksModal, false);
+                currentBlockType = 'info';
+                bbImgWrapper.classList.add('hidden');
+                bbTitle.value = 'Información Importante';
+                bbText.value = 'Escribe aquí los datos que deseas destacar para tus lectores. Este bloque se adapta automáticamente.';
+                setTimeout(() => { window.toggleModal(blockBuilderModal, true); bbTitle.focus(); }, 300);
+            });
+
+            document.getElementById('btn-insert-block-media').addEventListener('click', (e) => {
+                e.preventDefault();
+                window.toggleModal(blocksModal, false);
+                currentBlockType = 'media';
+                bbImgWrapper.classList.remove('hidden');
+                bbImg.value = '';
+                bbTitle.value = 'Sección Multimedia';
+                bbText.value = 'Reemplaza este texto con tu propio contenido. La imagen que elegiste ya está configurada a la izquierda.';
+                setTimeout(() => { window.toggleModal(blockBuilderModal, true); bbImg.focus(); }, 300);
+            });
+
+            document.getElementById('btn-close-block-builder').addEventListener('click', (e) => {
+                e.preventDefault();
+                window.toggleModal(blockBuilderModal, false);
+                restoreSelection();
+            });
+
+            document.getElementById('btn-insert-block-builder').addEventListener('click', (e) => {
+                e.preventDefault();
+                const title = bbTitle.value.trim() || 'Título de la Sección';
+                const text = bbText.value.trim() || 'Contenido descriptivo...';
+                let htmlBlock = '';
+
+                if (currentBlockType === 'info') {
+                    htmlBlock = `
+                    <div class="custom-block-info" contenteditable="false">
+                        <div contenteditable="true">
+                            <h3>${title}</h3>
+                            <p>${text}</p>
+                        </div>
+                    </div><p><br></p>`;
+                } else if (currentBlockType === 'media') {
+                    const url = bbImg.value.trim();
+                    if(!url) {
+                        window.showToast("Debes ingresar una URL de imagen", "error");
+                        return;
+                    }
+                    htmlBlock = `
+                    <div class="custom-block-media" contenteditable="false">
+                        <div>
+                            <img src="${url}" alt="Imagen de bloque">
+                        </div>
+                        <div contenteditable="true">
+                            <h3>${title}</h3>
+                            <p>${text}</p>
+                        </div>
+                    </div><p><br></p>`;
+                }
+
+                window.toggleModal(blockBuilderModal, false);
+                DOM.editor.focus();
+                restoreSelection();
+                document.execCommand('insertHTML', false, htmlBlock);
+                window.showToast("Bloque insertado con éxito", "success");
+            });
+
+            // Inserciones Multimedia
+            const insertMedia = (btnId, modalId, inputId, cmdType) => {
+                document.getElementById(btnId).addEventListener('click', (e) => { e.preventDefault(); saveSelection(); window.toggleModal(document.getElementById(modalId), true); document.getElementById(inputId).value = ''; setTimeout(() => document.getElementById(inputId).focus(), 200); });
+                document.getElementById('btn-close-'+modalId.split('-')[0]).addEventListener('click', (e) => { e.preventDefault(); window.toggleModal(document.getElementById(modalId), false); restoreSelection(); });
+                document.getElementById('btn-insert-'+modalId.split('-')[0]).addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const url = document.getElementById(inputId).value.trim();
+                    if(url) {
+                        window.toggleModal(document.getElementById(modalId), false); DOM.editor.focus(); restoreSelection();
+                        if(cmdType === 'yt') {
+                            let vid = ''; try{ if(url.includes('youtu.be/')) vid = url.split('youtu.be/')[1].split('?')[0]; else vid = url.split('v=')[1].split('&')[0]; }catch(e){}
+                            if(vid) document.execCommand('insertHTML', false, `<iframe src="https://www.youtube.com/embed/${vid}" frameborder="0" allowfullscreen></iframe><p><br></p>`);
+                            else window.showToast("No es un enlace de YouTube válido", "error");
+                        } else window.execCmd(cmdType, url);
+                    } else window.showToast("URL inválida", "error");
+                });
+            };
+            insertMedia('btn-open-image', 'image-modal', 'image-url', 'insertImage');
+            insertMedia('btn-open-link', 'link-modal', 'link-url', 'createLink');
+            insertMedia('btn-open-youtube', 'youtube-modal', 'youtube-url', 'yt');
+
+        })();
+    </script>
+
+    <!-- FIREBASE DB -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        let firebaseConfig = null; 
+        try { if (typeof __firebase_config !== 'undefined' && __firebase_config) firebaseConfig = JSON.parse(__firebase_config); } catch (e) {}
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        if (firebaseConfig) {
+            const app = initializeApp(firebaseConfig); 
+            const auth = getAuth(app); 
+            const db = getFirestore(app);
+            let currentUser = null;
+
+            // 1. Aseguramos la autenticación en la nube primero
+            const initAuth = async () => { 
+                try { 
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token); 
+                    } else {
+                        await signInAnonymously(auth); 
+                    }
+                } catch (e) {
+                    console.warn("Error de autenticación", e);
+                } 
+            };
+            
+            initAuth();
+
+            // 2. Rastreamos al usuario para sincronizar en todos los dispositivos
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                if (user) {
+                    syncDatabase(db, user);
+                }
+            });
+
+            function syncDatabase(db, user) {
+                // 3. Ruta estricta de guardado global
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'conectaPana', 'mainContent');
+                const display = document.getElementById('content-display'); 
+                const editor = document.getElementById('editor');
+
+                onSnapshot(docRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        const data = docSnap.data();
+                        const html = data.html || "<h1>Escribe tu título...</h1>";
+                        const logoUrl = data.logoUrl || "";
+
+                        if (display) display.innerHTML = html;
+                        if (editor && !window.appState.isEditing) editor.innerHTML = html;
+                        
+                        window.appState.currentLogoUrl = logoUrl;
+                        window.updateLogoUI(logoUrl);
+
+                        const temp = document.createElement('div'); temp.innerHTML = html;
+                        const words = temp.innerText.trim().split(/\s+/).filter(w => w.length>0).length;
+                        const navTime = document.getElementById('nav-read-time');
+                        if(navTime) navTime.textContent = `${Math.max(1, Math.ceil(words/200))} min de lectura`;
+                    }
+                }, (error) => {
+                    console.error("Error sincronizando", error);
+                });
+
+                window.publishToFirebase = async function(htmlContent) {
+                    if (!currentUser) return;
+                    const btnSave = document.getElementById('btn-save');
+                    if(btnSave) { btnSave.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Guardando en Nube`; btnSave.disabled = true; }
+                    
+                    try {
+                        await setDoc(docRef, { 
+                            html: htmlContent, 
+                            logoUrl: window.appState.currentLogoUrl || '', 
+                            updatedAt: new Date() 
+                        });
+                        window.showToast("¡Guardado en la nube exitoso!", "success");
+                        window.toggleEditMode(false);
+                    } catch (error) { 
+                        window.showToast("Error al subir a la nube", "error"); 
+                        console.error(error);
+                    } finally { 
+                        if(btnSave) { btnSave.innerHTML = `<i class="fa-regular fa-paper-plane"></i> <span class="hidden sm:inline">Publicar</span>`; btnSave.disabled = false; } 
+                    }
+                };
+            }
+        }
+    </script>
+</div>
